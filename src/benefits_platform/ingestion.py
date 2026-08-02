@@ -39,7 +39,7 @@ def create_bronze_stream(
         source_df
         .withColumn(
             "_source_file",
-            F.input_file_name(),
+            F.col("_metadata.file_path"),
         )
         .withColumn(
             "_ingested_at",

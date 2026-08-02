@@ -1,4 +1,21 @@
 # Databricks notebook source
+import os
+import sys
+
+repo_root = os.path.abspath("..")
+src_path = os.path.join(repo_root, "src")
+
+if src_path not in sys.path:
+    sys.path.insert(0, src_path)
+
+print(f"Current working directory: {os.getcwd()}")
+print(f"Repository root: {repo_root}")
+print(f"Source path added: {src_path}")
+
+# COMMAND ----------
+
+# Databricks notebook source
+
 ###bronze_ingestion_notebook
 dbutils.widgets.text(
     "catalog",
