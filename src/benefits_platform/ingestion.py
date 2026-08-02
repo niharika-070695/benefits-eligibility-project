@@ -42,6 +42,18 @@ def create_bronze_stream(
             F.col("_metadata.file_path"),
         )
         .withColumn(
+            "_source_file_name",
+            F.col("_metadata.file_name"),
+        )
+        .withColumn(
+            "_source_file_size",
+            F.col("_metadata.file_size"),
+        )
+        .withColumn(
+            "_source_file_modified_at",
+            F.col("_metadata.file_modification_time"),
+        )
+        .withColumn(
             "_ingested_at",
             F.current_timestamp(),
         )
