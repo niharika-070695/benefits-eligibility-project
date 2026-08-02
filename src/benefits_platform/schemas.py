@@ -1,0 +1,26 @@
+from pyspark.sql import types as T
+
+
+INCOME_EVENTS_SCHEMA = T.StructType([
+    T.StructField("income_event_id", T.StringType(), False),
+    T.StructField("household_id", T.StringType(), False),
+    T.StructField("citizen_id", T.StringType(), False),
+    T.StructField("income_type", T.StringType(), False),
+    T.StructField("gross_amount", T.DoubleType(), False),
+    T.StructField("income_frequency", T.StringType(), False),
+    T.StructField(
+        "monthly_equivalent_amount",
+        T.DoubleType(),
+        False,
+    ),
+    T.StructField("income_start_date", T.DateType(), False),
+    T.StructField("income_end_date", T.DateType(), True),
+    T.StructField("verification_status", T.StringType(), False),
+    T.StructField("source_updated_at", T.TimestampType(), False),
+    T.StructField("arrival_timestamp", T.TimestampType(), False),
+])
+
+
+SCHEMAS = {
+    "income_events": INCOME_EVENTS_SCHEMA,
+}
