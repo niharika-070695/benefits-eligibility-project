@@ -7,6 +7,7 @@ from benefits_platform.schemas import SCHEMAS
 EFFECTIVE_DATE_COLUMNS = {
     "income_events": "income_start_date",
     "citizens": "effective_from",
+    "households": "effective_from",
 }
 
 def create_bronze_stream(
