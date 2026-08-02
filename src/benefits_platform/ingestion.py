@@ -8,6 +8,9 @@ EFFECTIVE_DATE_COLUMNS = {
     "income_events": "income_start_date",
     "citizens": "effective_from",
     "households": "effective_from",
+    "household_members": "effective_from",
+    "applications" : "application_date",
+    "program_rules" : "effective_from"
 }
 
 def create_bronze_stream(
