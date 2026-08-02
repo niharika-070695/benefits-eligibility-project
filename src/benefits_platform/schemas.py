@@ -21,6 +21,55 @@ INCOME_EVENTS_SCHEMA = T.StructType([
 ])
 
 
+CITIZENS_SCHEMA = T.StructType([
+    T.StructField(
+        "citizen_id",
+        T.StringType(),
+        False,
+    ),
+    T.StructField(
+        "date_of_birth",
+        T.DateType(),
+        False,
+    ),
+    T.StructField(
+        "gender",
+        T.StringType(),
+        True,
+    ),
+    T.StructField(
+        "citizen_status",
+        T.StringType(),
+        False,
+    ),
+    T.StructField(
+        "disability_indicator",
+        T.StringType(),
+        True,
+    ),
+    T.StructField(
+        "citizenship_status",
+        T.StringType(),
+        True,
+    ),
+    T.StructField(
+        "source_updated_at",
+        T.TimestampType(),
+        False,
+    ),
+    T.StructField(
+        "effective_from",
+        T.DateType(),
+        False,
+    ),
+    T.StructField(
+        "arrival_timestamp",
+        T.TimestampType(),
+        False,
+    ),
+])
+
 SCHEMAS = {
     "income_events": INCOME_EVENTS_SCHEMA,
+    "citizens": CITIZENS_SCHEMA
 }

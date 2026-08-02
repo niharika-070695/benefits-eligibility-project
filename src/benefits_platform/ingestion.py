@@ -4,6 +4,10 @@ from pyspark.sql import DataFrame, SparkSession
 from benefits_platform.config import ProjectConfig
 from benefits_platform.schemas import SCHEMAS
 
+EFFECTIVE_DATE_COLUMNS = {
+    "income_events": "income_start_date",
+    "citizens": "effective_from",
+}
 
 def create_bronze_stream(
     spark: SparkSession,
@@ -15,8 +19,14 @@ def create_bronze_stream(
             f"No schema configured for entity: {entity}"
         )
 
+    if entity not in EFFECTIVE_DATE_COLUMNS:
+        raise ValueError(
+            f"No effective-date column configured for entity: {entity}"
+    )
+
     source_path = f"{config.landing_root}/{entity}"
     schema_path = f"{config.schema_root}/{entity}"
+    effective_date_column = EFFECTIVE_DATE_COLUMNS[entity]
 
     source_df = (
         spark.readStream
@@ -61,7 +71,7 @@ def create_bronze_stream(
             "_lateness_days",
             F.datediff(
                 F.to_date("arrival_timestamp"),
-                F.col("income_start_date"),
+                F.col(effective_date_column),
             ),
         )
     )
