@@ -67,3 +67,7 @@ write_bronze_stream(
     target_table=target_table,
     checkpoint_path=checkpoint_path,
 )
+
+# COMMAND ----------
+
+
