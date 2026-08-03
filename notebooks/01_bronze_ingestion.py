@@ -1,4 +1,5 @@
 # Databricks notebook source
+####when DAB builds and installs your Python wheel, this temporary sys.path block can be removed.
 import os
 import sys
 
@@ -14,7 +15,22 @@ print(f"Source path added: {src_path}")
 
 # COMMAND ----------
 
-# Databricks notebook source
+import importlib
+
+import benefits_platform.schemas
+import benefits_platform.ingestion
+
+importlib.reload(benefits_platform.schemas)
+importlib.reload(benefits_platform.ingestion)
+
+from benefits_platform.config import ProjectConfig
+from benefits_platform.ingestion import (
+    create_bronze_stream,
+    write_bronze_stream,
+)
+
+# COMMAND ----------
+
 
 ###bronze_ingestion_notebook
 dbutils.widgets.text(
@@ -29,28 +45,31 @@ dbutils.widgets.text(
 
 dbutils.widgets.text(
     "entity",
-    "income_events",
+    "program_rules",
 )
 
 catalog = dbutils.widgets.get("catalog")
 schema = dbutils.widgets.get("schema")
 entity = dbutils.widgets.get("entity")
 
+
+
+
+# COMMAND ----------
+
+print(f"catalog = {catalog}")
+print(f"schema  = {schema}")
+print(f"entity  = {entity}")
+
+# COMMAND ----------
+
+
+
 from benefits_platform.config import ProjectConfig
-from benefits_platform.ingestion import (
-    create_bronze_stream,
-    write_bronze_stream,
-)
 
 config = ProjectConfig(
     catalog=catalog,
     schema=schema,
-)
-
-stream_df = create_bronze_stream(
-    spark=spark,
-    entity=entity,
-    config=config,
 )
 
 target_table = config.table(
@@ -62,12 +81,50 @@ checkpoint_path = (
     f"bronze/{entity}"
 )
 
-write_bronze_stream(
-    stream_df=stream_df,
-    target_table=target_table,
-    checkpoint_path=checkpoint_path,
-)
+
 
 # COMMAND ----------
 
 
+source_path = f"{config.landing_root}/{entity}"
+
+print(source_path)
+
+display(dbutils.fs.ls(source_path))
+
+# COMMAND ----------
+
+print(f"Target table: {target_table}")
+print(f"Checkpoint:   {checkpoint_path}")
+
+# COMMAND ----------
+
+from benefits_platform.ingestion import (
+    create_bronze_stream,
+    write_bronze_stream,
+)
+stream_df = create_bronze_stream(
+    spark=spark,
+    entity=entity,
+    config=config,
+)
+write_bronze_stream(
+    stream_df=stream_df,
+    target_table=target_table,
+    checkpoint_path=checkpoint_path
+)
+
+# COMMAND ----------
+
+program_rules_bronze_df = spark.table(
+    "benefits_dev.eligibility.bronze_program_rules"
+)
+
+print(
+    f"program_rules  row count: "
+    f"{program_rules_bronze_df.count()}"
+)
+
+display(
+    program_rules_bronze_df.orderBy("rule_id")
+)
