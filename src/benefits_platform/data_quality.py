@@ -24,7 +24,13 @@ def split_valid_invalid(
             )
             & F.col("income_start_date").isNotNull()
         )
-
+    elif entity == "households":
+        valid_condition = (
+            F.col("household_id").isNotNull()
+            & F.col("primary_applicant_id").isNotNull()
+            & F.col("effective_from").isNotNull()
+            & F.col("source_updated_at").isNotNull()
+        )
     else:
         valid_condition = F.lit(True)
 
