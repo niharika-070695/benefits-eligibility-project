@@ -85,7 +85,7 @@ HOUSEHOLD_MEMBERS_SCHEMA = T.StructType([
     T.StructField("household_id", T.StringType(), False),
     T.StructField("citizen_id", T.StringType(), False),
     T.StructField("relationship_code", T.StringType(), False),
-    T.StructField("dependent_indicator", T.BooleanType(), False),
+    T.StructField("dependent_indicator", T.StringType(), False),
     T.StructField("effective_from", T.DateType(), False),
     T.StructField("effective_to", T.DateType(), True),
     T.StructField("source_updated_at", T.TimestampType(), False),
